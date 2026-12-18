@@ -124,6 +124,12 @@ dotnet build Jellyfin.Plugin.ChapterOffset.sln -c Release
 - 標準抽出を公式には止められないため、新規抽出の直後に短いあいだ開始時刻の画像が見えることがあります。
 - 取得時刻が次チャプターに達してスキップした場合、標準が作った開始時刻画像を残します。
 
+## 寄付
+
+このプラグインが役に立ったら、PayPal で支援できます。
+
+https://paypal.me/gogowrc
+
 ## ライセンス
 
 MIT License です。詳細は [LICENSE](LICENSE) を見てください。

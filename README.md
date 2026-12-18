@@ -99,6 +99,12 @@ Uninstalling does not change media files or chapter times. Overwritten JPEG file
 - If a chapter is skipped because the capture time reaches the next chapter, the existing start-time image is kept.
 - This release targets Jellyfin 12.4 only.
 
+## Donate
+
+If this plugin is useful, you can support it through PayPal:
+
+https://paypal.me/gogowrc
+
 ## License
 
 MIT License. See [LICENSE](LICENSE).
