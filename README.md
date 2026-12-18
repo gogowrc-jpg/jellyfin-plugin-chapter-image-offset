@@ -8,7 +8,7 @@ Japanese documentation: [README.ja.md](README.ja.md)
 
 ## Why this exists
 
-Jellyfin extracts chapter images at the chapter timestamp. The first chapter is a special case and is captured 15 seconds in when it starts at 0. Later chapters are captured at the exact start time, which is often a fade-in, a lighting change, or a black frame.
+Jellyfin's standard chapter image extraction still runs. Chapters after the first are captured at their exact start time, so a fade-in or a cut from black often produces a black image. The first chapter is a special case and is captured 15 seconds in when it starts at 0.
 
 This plugin keeps Jellyfin's standard chapter image paths and overwrites those files with frames taken at:
 
