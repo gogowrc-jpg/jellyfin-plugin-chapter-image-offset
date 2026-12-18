@@ -51,22 +51,25 @@
             <h1>Chapter Image Offset</h1>
             <form id="ChapterOffsetConfigForm">
                 <div class="inputContainer">
-                    <label class="inputLabel" for="OffsetSeconds">オフセット秒数</label>
+                    <label class="inputLabel" id="OffsetSecondsLabel" for="OffsetSeconds">オフセット秒数</label>
                     <div style="display:flex;align-items:center;gap:0.75em;flex-wrap:wrap;">
                         <input is="emby-input" id="OffsetSeconds" type="number" min="0" max="120" step="1" required style="max-width:8em;" />
                         <button is="emby-button" type="button" id="SaveOffsetButton" class="raised button-submit">
-                            <span>保存</span>
+                            <span id="SaveOffsetButtonText">保存</span>
                         </button>
                         <span id="OffsetSaveStatus" class="fieldDescription" style="margin:0;"></span>
                     </div>
-                    <div class="fieldDescription">0〜120秒<br>0秒のときはJellyfin標準と同じ取得位置</div>
+                    <div class="fieldDescription">
+                        <div id="OffsetRangeText">0〜120秒</div>
+                        <div id="OffsetZeroText">0秒のときはJellyfin標準と同じ取得位置</div>
+                    </div>
                 </div>
 
                 <div class="checkboxContainer">
                     <label class="chapterOffsetToggle">
                         <input id="EnablePlugin" type="checkbox" />
                         <span class="chapterOffsetToggleTrack" aria-hidden="true"></span>
-                        <span>有効にする</span>
+                        <span id="EnablePluginText">有効にする</span>
                     </label>
                 </div>
             </form>
@@ -107,6 +110,49 @@
             var offsetInput = page.querySelector('#OffsetSeconds');
             var saveOffsetButton = page.querySelector('#SaveOffsetButton');
             var offsetSaveStatus = page.querySelector('#OffsetSaveStatus');
+            var messages = {
+                ja: {
+                    offsetLabel: 'オフセット秒数',
+                    save: '保存',
+                    saved: '保存しました',
+                    enable: '有効にする',
+                    range: '0〜120秒',
+                    zero: '0秒のときはJellyfin標準と同じ取得位置',
+                    loadFailed: '設定の読み込みに失敗しました。',
+                    saveFailed: '設定の保存に失敗しました。',
+                    mismatch: '有効・無効の保存結果が画面と一致しませんでした。再読み込みして確認してください。'
+                },
+                en: {
+                    offsetLabel: 'Offset seconds',
+                    save: 'Save',
+                    saved: 'Saved',
+                    enable: 'Enable',
+                    range: '0–120 seconds',
+                    zero: '0 seconds uses the standard Jellyfin capture position',
+                    loadFailed: 'Failed to load the settings.',
+                    saveFailed: 'Failed to save the settings.',
+                    mismatch: 'The saved enable state does not match the page. Reload and check the setting.'
+                }
+            };
+
+            function uiLanguage() {
+                var lang = document.documentElement.getAttribute('lang')
+                    || document.documentElement.getAttribute('data-culture')
+                    || (navigator.language || '');
+                return String(lang).toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+            }
+
+            function text(key) {
+                return messages[uiLanguage()][key];
+            }
+
+            function applyStrings() {
+                page.querySelector('#OffsetSecondsLabel').textContent = text('offsetLabel');
+                page.querySelector('#SaveOffsetButtonText').textContent = text('save');
+                page.querySelector('#OffsetRangeText').textContent = text('range');
+                page.querySelector('#OffsetZeroText').textContent = text('zero');
+                page.querySelector('#EnablePluginText').textContent = text('enable');
+            }
 
             function readBoolean(config, pascalName, camelName) {
                 if (typeof config[pascalName] === 'boolean') {
@@ -168,7 +214,7 @@
                 }).catch(function () {
                     Dashboard.hideLoadingMsg();
                     loading = false;
-                    Dashboard.alert('設定の読み込みに失敗しました。');
+                    Dashboard.alert(text('loadFailed'));
                 });
             }
 
@@ -188,15 +234,15 @@
                     applyUi(enabled, offset);
                     Dashboard.hideLoadingMsg();
                     if (showOffsetSavedMessage) {
-                        offsetSaveStatus.textContent = '保存しました';
+                        offsetSaveStatus.textContent = text('saved');
                     }
                     if (enabled !== payload.EnablePlugin) {
-                        Dashboard.alert('有効・無効の保存結果が画面と一致しませんでした。再読み込みして確認してください。');
+                        Dashboard.alert(text('mismatch'));
                     }
                 }).catch(function () {
                     Dashboard.hideLoadingMsg();
                     offsetSaveStatus.textContent = '';
-                    Dashboard.alert('設定の保存に失敗しました。');
+                    Dashboard.alert(text('saveFailed'));
                     return loadConfiguration();
                 });
             }
@@ -206,6 +252,7 @@
                     window.setTimeout(initializePage, 50);
                     return;
                 }
+                applyStrings();
                 offsetSaveStatus.textContent = '';
                 loadConfiguration();
             }
@@ -233,6 +280,9 @@
                 saveConfiguration(true);
                 return false;
             });
+
+            applyStrings();
+            document.addEventListener('LANGUAGE_CHANGE', applyStrings);
 
             if (!initialized) {
                 initialized = true;

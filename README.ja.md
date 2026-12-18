@@ -45,7 +45,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 
 ## 手動インストール
 
-1. [Releases](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases) から `ChapterImageOffset_1.0.6.0.zip` を取得します。
+1. [Releases](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases) から `ChapterImageOffset_1.0.7.0.zip` を取得します。
 2. Jellyfin を停止します。
 3. プラグインディレクトリへ展開し、`Jellyfin.Plugin.ChapterOffset.dll` と `meta.json` が入ったフォルダを置きます。
 4. Jellyfin を起動します。
@@ -55,7 +55,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 TrueNAS SCALE の ixVolume を使う場合の例:
 
 ```text
-/mnt/.ix-apps/app_mounts/jellyfin/config/plugins/ChapterImageOffset_1.0.6.0/
+/mnt/.ix-apps/app_mounts/jellyfin/config/plugins/ChapterImageOffset_1.0.7.0/
 ```
 
 フォルダとファイルの所有者は、Jellyfin コンテナの実行ユーザーに合わせます。TrueNAS Community アプリの既定は UID/GID `568` です。
@@ -66,6 +66,8 @@ TrueNAS SCALE の ixVolume を使う場合の例:
 2. **オフセット秒数** を 0〜120 で指定します。欄には現在保存されている秒数が表示されます。プラグインが無効でも表示・変更できます。初回起動時の値は 10 です。
 3. **保存** を押します。保存できると **保存しました** と表示されます。
 4. その下の **有効にする** トグルを切り替えます。この操作はすぐに保存されます。
+
+設定画面は Jellyfin の表示言語に従います。表示言語が日本語のときは日本語、それ以外は英語です。
 
 トグルがオフのとき、このプラグインは画像の作成も上書きもしません。保存済みのオフセット秒数は表示したまま変更できます。Jellyfin 標準のチャプター画像作成はそのまま動きます。スケジュールタスクは一覧に残りますが、無効中はすぐに終了します。
 
@@ -100,14 +102,14 @@ dotnet build Jellyfin.Plugin.ChapterOffset.sln -c Release
 
 生成物:
 
-- `dist/ChapterImageOffset_1.0.6.0/Jellyfin.Plugin.ChapterOffset.dll`
-- `dist/ChapterImageOffset_1.0.6.0/meta.json`
-- `dist/ChapterImageOffset_1.0.6.0.zip`
+- `dist/ChapterImageOffset_1.0.7.0/Jellyfin.Plugin.ChapterOffset.dll`
+- `dist/ChapterImageOffset_1.0.7.0/meta.json`
+- `dist/ChapterImageOffset_1.0.7.0.zip`
 
 ## アンインストール
 
 1. Jellyfin を停止します。
-2. `plugins/ChapterImageOffset_1.0.6.0/` を削除します。
+2. `plugins/ChapterImageOffset_1.0.7.0/` を削除します。
 3. 必要なら `plugins/configurations/Jellyfin.Plugin.ChapterOffset.xml` を削除します。
 4. Jellyfin を起動します。
 
