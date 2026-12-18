@@ -45,7 +45,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 
 ## 手動インストール
 
-1. [Releases](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases) から `ChapterImageOffset_1.0.7.0.zip` を取得します。
+1. [Releases](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases) から `ChapterImageOffset_1.0.8.0.zip` を取得します。
 2. Jellyfin を停止します。
 3. プラグインディレクトリへ展開し、`Jellyfin.Plugin.ChapterOffset.dll` と `meta.json` が入ったフォルダを置きます。
 4. Jellyfin を起動します。
@@ -55,7 +55,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 TrueNAS SCALE の ixVolume を使う場合の例:
 
 ```text
-/mnt/.ix-apps/app_mounts/jellyfin/config/plugins/ChapterImageOffset_1.0.7.0/
+/mnt/.ix-apps/app_mounts/jellyfin/config/plugins/ChapterImageOffset_1.0.8.0/
 ```
 
 フォルダとファイルの所有者は、Jellyfin コンテナの実行ユーザーに合わせます。TrueNAS Community アプリの既定は UID/GID `568` です。
@@ -102,14 +102,14 @@ dotnet build Jellyfin.Plugin.ChapterOffset.sln -c Release
 
 生成物:
 
-- `dist/ChapterImageOffset_1.0.7.0/Jellyfin.Plugin.ChapterOffset.dll`
-- `dist/ChapterImageOffset_1.0.7.0/meta.json`
-- `dist/ChapterImageOffset_1.0.7.0.zip`
+- `dist/ChapterImageOffset_1.0.8.0/Jellyfin.Plugin.ChapterOffset.dll`
+- `dist/ChapterImageOffset_1.0.8.0/meta.json`
+- `dist/ChapterImageOffset_1.0.8.0.zip`
 
 ## アンインストール
 
 1. Jellyfin を停止します。
-2. `plugins/ChapterImageOffset_1.0.7.0/` を削除します。
+2. `plugins/ChapterImageOffset_1.0.8.0/` を削除します。
 3. 必要なら `plugins/configurations/Jellyfin.Plugin.ChapterOffset.xml` を削除します。
 4. Jellyfin を起動します。
 

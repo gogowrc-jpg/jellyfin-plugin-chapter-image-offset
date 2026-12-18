@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 
 ## Manual install
 
-1. Download `ChapterImageOffset_1.0.7.0.zip` from the [latest release](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases).
+1. Download `ChapterImageOffset_1.0.8.0.zip` from the [latest release](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases).
 2. Stop Jellyfin.
 3. Extract the archive into the plugins directory so that `Jellyfin.Plugin.ChapterOffset.dll` and `meta.json` are inside a plugin folder.
 4. Start Jellyfin.

@@ -46,6 +46,11 @@
                     outline: 2px solid rgba(0,164,220,0.7);
                     outline-offset: 2px;
                 }
+                .chapterOffsetDonate {
+                    margin-top: 2.5em;
+                    font-size: 0.9em;
+                    opacity: 0.7;
+                }
             </style>
 
             <h1>Chapter Image Offset</h1>
@@ -71,6 +76,9 @@
                         <span class="chapterOffsetToggleTrack" aria-hidden="true"></span>
                         <span id="EnablePluginText">有効にする</span>
                     </label>
+                </div>
+                <div class="fieldDescription chapterOffsetDonate">
+                    <a id="DonateLink" href="https://paypal.me/gogowrc" target="_blank" rel="noopener noreferrer">寄付</a>
                 </div>
             </form>
         </div>
@@ -120,7 +128,8 @@
                     zero: '0秒のときはJellyfin標準と同じ取得位置',
                     loadFailed: '設定の読み込みに失敗しました。',
                     saveFailed: '設定の保存に失敗しました。',
-                    mismatch: '有効・無効の保存結果が画面と一致しませんでした。再読み込みして確認してください。'
+                    mismatch: '有効・無効の保存結果が画面と一致しませんでした。再読み込みして確認してください。',
+                    donate: '寄付'
                 },
                 en: {
                     offsetLabel: 'Offset seconds',
@@ -131,7 +140,8 @@
                     zero: '0 seconds uses the standard Jellyfin capture position',
                     loadFailed: 'Failed to load the settings.',
                     saveFailed: 'Failed to save the settings.',
-                    mismatch: 'The saved enable state does not match the page. Reload and check the setting.'
+                    mismatch: 'The saved enable state does not match the page. Reload and check the setting.',
+                    donate: 'Donate'
                 }
             };
 
@@ -152,6 +162,7 @@
                 page.querySelector('#OffsetRangeText').textContent = text('range');
                 page.querySelector('#OffsetZeroText').textContent = text('zero');
                 page.querySelector('#EnablePluginText').textContent = text('enable');
+                page.querySelector('#DonateLink').textContent = text('donate');
             }
 
             function readBoolean(config, pascalName, camelName) {

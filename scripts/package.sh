@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export PATH="/opt/homebrew/opt/dotnet@10/bin:${PATH}"
 export DOTNET_ROOT="${DOTNET_ROOT:-/opt/homebrew/opt/dotnet@10/libexec}"
 
-VERSION="1.0.7.0"
+VERSION="1.0.8.0"
 NAME="ChapterImageOffset"
 OUT_DIR="${ROOT}/dist/${NAME}_${VERSION}"
 ZIP_PATH="${ROOT}/dist/${NAME}_${VERSION}.zip"
