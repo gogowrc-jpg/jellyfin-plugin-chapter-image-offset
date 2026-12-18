@@ -1,0 +1,83 @@
+<div id="ChapterOffsetConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <h1>Chapter Image Offset</h1>
+            <form id="ChapterOffsetConfigForm">
+                <div class="inputContainer">
+                    <label class="inputLabel" for="OffsetSeconds">画像取得オフセット秒数</label>
+                    <input is="emby-input" id="OffsetSeconds" type="number" min="0" max="120" step="1" required />
+                    <div class="fieldDescription">0〜120秒。初期値は10秒です。0秒のときはJellyfin標準と同じ取得位置になります。</div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" id="EnablePlugin" type="checkbox" />
+                        <span>プラグインを有効にする</span>
+                    </label>
+                </div>
+
+                <div>
+                    <button is="emby-button" type="button" id="RegenerateButton" class="raised button-alt">
+                        <span>既存チャプター画像を再生成</span>
+                    </button>
+                    <div class="fieldDescription">現在のオフセットで、既存動画のチャプター画像を順番に作り直します。進捗はログとスケジュールタスクで確認できます。</div>
+                </div>
+
+                <br />
+                <button is="emby-button" type="submit" class="raised button-submit block">
+                    <span>設定を保存</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    (function () {
+        var pluginUniqueId = 'a8f4c2e1-6b39-4d70-9c15-2e8a7f4b1d63';
+
+        document.querySelector('#ChapterOffsetConfigPage').addEventListener('pageshow', function () {
+            Dashboard.showLoadingMsg();
+            ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
+                document.querySelector('#OffsetSeconds').value = config.OffsetSeconds;
+                document.querySelector('#EnablePlugin').checked = config.EnablePlugin;
+                Dashboard.hideLoadingMsg();
+            }).catch(function () {
+                Dashboard.hideLoadingMsg();
+                Dashboard.alert('設定の読み込みに失敗しました。');
+            });
+        });
+
+        document.querySelector('#ChapterOffsetConfigForm').addEventListener('submit', function (e) {
+            Dashboard.showLoadingMsg();
+            ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
+                var offset = parseInt(document.querySelector('#OffsetSeconds').value, 10);
+                if (isNaN(offset)) {
+                    offset = 10;
+                }
+                config.OffsetSeconds = Math.min(120, Math.max(0, offset));
+                config.EnablePlugin = document.querySelector('#EnablePlugin').checked;
+                ApiClient.updatePluginConfiguration(pluginUniqueId, config).then(function (result) {
+                    Dashboard.processPluginConfigurationUpdateResult(result);
+                });
+            });
+
+            e.preventDefault();
+            return false;
+        });
+
+        document.querySelector('#RegenerateButton').addEventListener('click', function () {
+            Dashboard.showLoadingMsg();
+            ApiClient.ajax({
+                type: 'POST',
+                url: ApiClient.getUrl('ChapterOffset/Regenerate')
+            }).then(function () {
+                Dashboard.hideLoadingMsg();
+                Dashboard.alert('既存チャプター画像の再生成を開始しました。ダッシュボードのスケジュールタスクで進捗を確認できます。');
+            }).catch(function () {
+                Dashboard.hideLoadingMsg();
+                Dashboard.alert('再生成の開始に失敗しました。ログを確認してください。');
+            });
+        });
+    })();
+</script>
