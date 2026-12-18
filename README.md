@@ -49,9 +49,9 @@ Official Docker images use `/config/plugins`. LinuxServer images use `/config/da
 ## Settings
 
 1. Open **Dashboard → Plugins → Chapter Image Offset**.
-2. Set **オフセット秒数** (offset seconds) from 0 to 120. The field shows the currently saved value, including when the plugin is disabled. On first start that value is 10.
-3. Click **保存**. The page shows **保存しました** after a successful save.
-4. Turn **有効にする** on or off. The toggle is saved immediately.
+2. Set **Offset seconds** from 0 to 120. The field shows the currently saved value, including when the plugin is disabled. On first start that value is 10.
+3. Click **Save**. The page shows **Saved** after a successful save.
+4. Turn **Enable** on or off. The toggle is saved immediately.
 
 The settings page follows the Jellyfin display language. Japanese is used when that language is Japanese. Every other language uses English.
 
