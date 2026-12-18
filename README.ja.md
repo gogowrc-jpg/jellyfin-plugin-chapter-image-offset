@@ -126,7 +126,7 @@ dotnet build Jellyfin.Plugin.ChapterOffset.sln -c Release
 
 ## 寄付
 
-このプラグインが役に立ったら、PayPal で支援できます。
+このプラグインが気に入ったら、PayPal でサポートできます。
 
 https://paypal.me/gogowrc
 

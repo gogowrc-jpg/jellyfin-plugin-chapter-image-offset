@@ -101,7 +101,7 @@ Uninstalling does not change media files or chapter times. Overwritten JPEG file
 
 ## Donate
 
-If this plugin is useful, you can support it through PayPal:
+If you like this plugin, you can support it through PayPal:
 
 https://paypal.me/gogowrc
 
