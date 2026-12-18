@@ -1,7 +1,7 @@
 ---
 name: "Chapter Image Offset"
 guid: "a8f4c2e1-6b39-4d70-9c15-2e8a7f4b1d63"
-version: "1.0.1.0"
+version: "1.0.6.0"
 targetAbi: "12.0.0.0"
 framework: "net10.0"
 overview: "Extract chapter images at a configured offset after each chapter start."
@@ -13,4 +13,4 @@ owner: "gogowrc-jpg"
 artifacts:
   - "Jellyfin.Plugin.ChapterOffset.dll"
 changelog: >
-  Initial release for Jellyfin 12.4.
+  Simplify the settings labels and enlarge the enable toggle.

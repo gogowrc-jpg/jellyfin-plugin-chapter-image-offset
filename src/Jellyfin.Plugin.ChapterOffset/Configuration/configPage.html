@@ -1,83 +1,243 @@
-<div id="ChapterOffsetConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+<div id="ChapterOffsetConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button">
     <div data-role="content">
         <div class="content-primary">
+            <style>
+                .chapterOffsetToggle {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.85em;
+                    cursor: pointer;
+                    user-select: none;
+                    font-size: 1.05rem;
+                }
+                .chapterOffsetToggle input {
+                    position: absolute;
+                    opacity: 0;
+                    width: 1px;
+                    height: 1px;
+                }
+                .chapterOffsetToggleTrack {
+                    position: relative;
+                    width: 4.4em;
+                    height: 2.4em;
+                    border-radius: 999px;
+                    background: rgba(255,255,255,0.28);
+                    transition: background 0.15s ease;
+                    flex: 0 0 auto;
+                }
+                .chapterOffsetToggleTrack:after {
+                    content: "";
+                    position: absolute;
+                    top: 0.25em;
+                    left: 0.25em;
+                    width: 1.9em;
+                    height: 1.9em;
+                    border-radius: 50%;
+                    background: #fff;
+                    transition: transform 0.15s ease;
+                }
+                .chapterOffsetToggle input:checked + .chapterOffsetToggleTrack {
+                    background: #00a4dc;
+                }
+                .chapterOffsetToggle input:checked + .chapterOffsetToggleTrack:after {
+                    transform: translateX(2em);
+                }
+                .chapterOffsetToggle input:focus + .chapterOffsetToggleTrack {
+                    outline: 2px solid rgba(0,164,220,0.7);
+                    outline-offset: 2px;
+                }
+            </style>
+
             <h1>Chapter Image Offset</h1>
             <form id="ChapterOffsetConfigForm">
                 <div class="inputContainer">
-                    <label class="inputLabel" for="OffsetSeconds">画像取得オフセット秒数</label>
-                    <input is="emby-input" id="OffsetSeconds" type="number" min="0" max="120" step="1" required />
-                    <div class="fieldDescription">0〜120秒。初期値は10秒です。0秒のときはJellyfin標準と同じ取得位置になります。</div>
+                    <label class="inputLabel" for="OffsetSeconds">オフセット秒数</label>
+                    <div style="display:flex;align-items:center;gap:0.75em;flex-wrap:wrap;">
+                        <input is="emby-input" id="OffsetSeconds" type="number" min="0" max="120" step="1" required style="max-width:8em;" />
+                        <button is="emby-button" type="button" id="SaveOffsetButton" class="raised button-submit">
+                            <span>保存</span>
+                        </button>
+                        <span id="OffsetSaveStatus" class="fieldDescription" style="margin:0;"></span>
+                    </div>
+                    <div class="fieldDescription">0〜120秒<br>0秒のときはJellyfin標準と同じ取得位置</div>
                 </div>
 
-                <div class="checkboxContainer checkboxContainer-withDescription">
-                    <label>
-                        <input is="emby-checkbox" id="EnablePlugin" type="checkbox" />
-                        <span>プラグインを有効にする</span>
+                <div class="checkboxContainer">
+                    <label class="chapterOffsetToggle">
+                        <input id="EnablePlugin" type="checkbox" />
+                        <span class="chapterOffsetToggleTrack" aria-hidden="true"></span>
+                        <span>有効にする</span>
                     </label>
                 </div>
-
-                <div>
-                    <button is="emby-button" type="button" id="RegenerateButton" class="raised button-alt">
-                        <span>既存チャプター画像を再生成</span>
-                    </button>
-                    <div class="fieldDescription">現在のオフセットで、既存動画のチャプター画像を順番に作り直します。進捗はログとスケジュールタスクで確認できます。</div>
-                </div>
-
-                <br />
-                <button is="emby-button" type="submit" class="raised button-submit block">
-                    <span>設定を保存</span>
-                </button>
             </form>
         </div>
     </div>
-</div>
 
-<script type="text/javascript">
-    (function () {
-        var pluginUniqueId = 'a8f4c2e1-6b39-4d70-9c15-2e8a7f4b1d63';
+    <script type="text/javascript">
+        (function () {
+            var pluginUniqueId = 'a8f4c2e1-6b39-4d70-9c15-2e8a7f4b1d63';
+            var defaultOffset = 10;
+            var loading = false;
+            var applyingUi = false;
+            var initialized = false;
+            var savedOffset = defaultOffset;
 
-        document.querySelector('#ChapterOffsetConfigPage').addEventListener('pageshow', function () {
-            Dashboard.showLoadingMsg();
-            ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
-                document.querySelector('#OffsetSeconds').value = config.OffsetSeconds;
-                document.querySelector('#EnablePlugin').checked = config.EnablePlugin;
-                Dashboard.hideLoadingMsg();
-            }).catch(function () {
-                Dashboard.hideLoadingMsg();
-                Dashboard.alert('設定の読み込みに失敗しました。');
-            });
-        });
-
-        document.querySelector('#ChapterOffsetConfigForm').addEventListener('submit', function (e) {
-            Dashboard.showLoadingMsg();
-            ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
-                var offset = parseInt(document.querySelector('#OffsetSeconds').value, 10);
-                if (isNaN(offset)) {
-                    offset = 10;
+            function findPage() {
+                var script = document.currentScript;
+                if (script) {
+                    var current = script.parentElement;
+                    while (current) {
+                        if (current.getAttribute && current.getAttribute('data-role') === 'page') {
+                            return current;
+                        }
+                        current = current.parentElement;
+                    }
                 }
-                config.OffsetSeconds = Math.min(120, Math.max(0, offset));
-                config.EnablePlugin = document.querySelector('#EnablePlugin').checked;
-                ApiClient.updatePluginConfiguration(pluginUniqueId, config).then(function (result) {
-                    Dashboard.processPluginConfigurationUpdateResult(result);
+
+                var pages = document.querySelectorAll('#ChapterOffsetConfigPage');
+                return pages.length ? pages[pages.length - 1] : null;
+            }
+
+            var page = findPage();
+            if (!page) {
+                return;
+            }
+
+            var enableToggle = page.querySelector('#EnablePlugin');
+            var offsetInput = page.querySelector('#OffsetSeconds');
+            var saveOffsetButton = page.querySelector('#SaveOffsetButton');
+            var offsetSaveStatus = page.querySelector('#OffsetSaveStatus');
+
+            function readBoolean(config, pascalName, camelName) {
+                if (typeof config[pascalName] === 'boolean') {
+                    return config[pascalName];
+                }
+                if (typeof config[camelName] === 'boolean') {
+                    return config[camelName];
+                }
+                return true;
+            }
+
+            function readNumber(config, pascalName, camelName, fallback) {
+                var value = config[pascalName];
+                if (typeof value !== 'number') {
+                    value = config[camelName];
+                }
+                if (value === undefined || value === null || value === '') {
+                    return fallback;
+                }
+                value = parseInt(value, 10);
+                return isNaN(value) ? fallback : value;
+            }
+
+            function setOffsetValue(offset) {
+                var text = String(offset);
+                offsetInput.value = text;
+                offsetInput.setAttribute('value', text);
+            }
+
+            function currentOffset() {
+                var offset = parseInt(offsetInput.value, 10);
+                if (isNaN(offset)) {
+                    offset = savedOffset;
+                }
+                return Math.min(120, Math.max(0, offset));
+            }
+
+            function applyUi(enabled, offset) {
+                applyingUi = true;
+                savedOffset = offset;
+                enableToggle.checked = enabled;
+                setOffsetValue(offset);
+                offsetInput.disabled = false;
+                saveOffsetButton.disabled = false;
+                window.setTimeout(function () {
+                    applyingUi = false;
+                }, 0);
+            }
+
+            function loadConfiguration() {
+                loading = true;
+                Dashboard.showLoadingMsg();
+                return ApiClient.getPluginConfiguration(pluginUniqueId).then(function (config) {
+                    applyUi(
+                        readBoolean(config, 'EnablePlugin', 'enablePlugin'),
+                        readNumber(config, 'OffsetSeconds', 'offsetSeconds', defaultOffset));
+                    Dashboard.hideLoadingMsg();
+                    loading = false;
+                }).catch(function () {
+                    Dashboard.hideLoadingMsg();
+                    loading = false;
+                    Dashboard.alert('設定の読み込みに失敗しました。');
                 });
+            }
+
+            function saveConfiguration(showOffsetSavedMessage) {
+                var payload = {
+                    EnablePlugin: enableToggle.checked === true,
+                    OffsetSeconds: currentOffset()
+                };
+
+                setOffsetValue(payload.OffsetSeconds);
+                Dashboard.showLoadingMsg();
+                return ApiClient.updatePluginConfiguration(pluginUniqueId, payload).then(function () {
+                    return ApiClient.getPluginConfiguration(pluginUniqueId);
+                }).then(function (config) {
+                    var enabled = readBoolean(config, 'EnablePlugin', 'enablePlugin');
+                    var offset = readNumber(config, 'OffsetSeconds', 'offsetSeconds', payload.OffsetSeconds);
+                    applyUi(enabled, offset);
+                    Dashboard.hideLoadingMsg();
+                    if (showOffsetSavedMessage) {
+                        offsetSaveStatus.textContent = '保存しました';
+                    }
+                    if (enabled !== payload.EnablePlugin) {
+                        Dashboard.alert('有効・無効の保存結果が画面と一致しませんでした。再読み込みして確認してください。');
+                    }
+                }).catch(function () {
+                    Dashboard.hideLoadingMsg();
+                    offsetSaveStatus.textContent = '';
+                    Dashboard.alert('設定の保存に失敗しました。');
+                    return loadConfiguration();
+                });
+            }
+
+            function initializePage() {
+                if (!window.ApiClient || !window.Dashboard) {
+                    window.setTimeout(initializePage, 50);
+                    return;
+                }
+                offsetSaveStatus.textContent = '';
+                loadConfiguration();
+            }
+
+            page.addEventListener('pageshow', initializePage);
+            page.addEventListener('viewshow', initializePage);
+
+            offsetInput.addEventListener('input', function () {
+                offsetSaveStatus.textContent = '';
             });
 
-            e.preventDefault();
-            return false;
-        });
-
-        document.querySelector('#RegenerateButton').addEventListener('click', function () {
-            Dashboard.showLoadingMsg();
-            ApiClient.ajax({
-                type: 'POST',
-                url: ApiClient.getUrl('ChapterOffset/Regenerate')
-            }).then(function () {
-                Dashboard.hideLoadingMsg();
-                Dashboard.alert('既存チャプター画像の再生成を開始しました。ダッシュボードのスケジュールタスクで進捗を確認できます。');
-            }).catch(function () {
-                Dashboard.hideLoadingMsg();
-                Dashboard.alert('再生成の開始に失敗しました。ログを確認してください。');
+            saveOffsetButton.addEventListener('click', function () {
+                saveConfiguration(true);
             });
-        });
-    })();
-</script>
+
+            enableToggle.addEventListener('change', function () {
+                if (loading || applyingUi) {
+                    return;
+                }
+                saveConfiguration(false);
+            });
+
+            page.querySelector('#ChapterOffsetConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                saveConfiguration(true);
+                return false;
+            });
+
+            if (!initialized) {
+                initialized = true;
+                initializePage();
+            }
+        })();
+    </script>
+</div>

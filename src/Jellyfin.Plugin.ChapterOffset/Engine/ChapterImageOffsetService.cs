@@ -141,6 +141,7 @@ public sealed class ChapterImageOffsetService
         var configuration = GetConfiguration();
         if (!configuration.EnablePlugin)
         {
+            _logger.LogDebug("[ChapterOffset] Plugin is disabled. Skipping {Name}.", video.Name);
             return true;
         }
 

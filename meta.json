@@ -1,6 +1,6 @@
 {
   "category": "General",
-  "changelog": "Fix blank configuration page caused by embedded resource name mismatch.",
+  "changelog": "Simplify the settings labels and enlarge the enable toggle.",
   "description": "Capture chapter images at a configured offset after each chapter start, without changing chapter times.",
   "guid": "a8f4c2e1-6b39-4d70-9c15-2e8a7f4b1d63",
   "name": "Chapter Image Offset",
@@ -8,7 +8,7 @@
   "owner": "gogowrc-jpg",
   "targetAbi": "12.0.0.0",
   "timestamp": "2026-12-19T00:00:00.0000000Z",
-  "version": "1.0.1.0",
+  "version": "1.0.6.0",
   "status": "Active",
   "autoUpdate": false,
   "assemblies": []

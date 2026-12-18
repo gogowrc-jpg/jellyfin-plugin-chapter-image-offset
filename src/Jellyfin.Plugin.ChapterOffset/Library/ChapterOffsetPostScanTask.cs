@@ -26,6 +26,13 @@ public sealed class ChapterOffsetPostScanTask : ILibraryPostScanTask
     /// <inheritdoc />
     public async Task Run(IProgress<double> progress, CancellationToken cancellationToken)
     {
+        if (Plugin.Instance?.Configuration.EnablePlugin != true)
+        {
+            _logger.LogInformation("[ChapterOffset] Post-scan processing skipped because the plugin is disabled.");
+            progress.Report(100);
+            return;
+        }
+
         _logger.LogInformation("[ChapterOffset] Post-scan processing started.");
         await _offsetService.ProcessLibraryAsync(force: false, progress, cancellationToken).ConfigureAwait(false);
         _logger.LogInformation("[ChapterOffset] Post-scan processing completed.");

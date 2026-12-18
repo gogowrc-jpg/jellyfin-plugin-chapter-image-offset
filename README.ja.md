@@ -45,7 +45,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 
 ## 手動インストール
 
-1. [Releases](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases) から `ChapterImageOffset_1.0.1.0.zip` を取得します。
+1. [Releases](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases) から `ChapterImageOffset_1.0.6.0.zip` を取得します。
 2. Jellyfin を停止します。
 3. プラグインディレクトリへ展開し、`Jellyfin.Plugin.ChapterOffset.dll` と `meta.json` が入ったフォルダを置きます。
 4. Jellyfin を起動します。
@@ -55,7 +55,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 TrueNAS SCALE の ixVolume を使う場合の例:
 
 ```text
-/mnt/.ix-apps/app_mounts/jellyfin/config/plugins/ChapterImageOffset_1.0.1.0/
+/mnt/.ix-apps/app_mounts/jellyfin/config/plugins/ChapterImageOffset_1.0.6.0/
 ```
 
 フォルダとファイルの所有者は、Jellyfin コンテナの実行ユーザーに合わせます。TrueNAS Community アプリの既定は UID/GID `568` です。
@@ -63,9 +63,11 @@ TrueNAS SCALE の ixVolume を使う場合の例:
 ## 設定方法
 
 1. ダッシュボード → プラグイン → Chapter Image Offset を開きます。
-2. **画像取得オフセット秒数** を 0〜120 で指定します。初期値は 10 秒です。
-3. **プラグインを有効にする** を確認します。
-4. **設定を保存** を押します。
+2. **オフセット秒数** を 0〜120 で指定します。欄には現在保存されている秒数が表示されます。プラグインが無効でも表示・変更できます。初回起動時の値は 10 です。
+3. **保存** を押します。保存できると **保存しました** と表示されます。
+4. その下の **有効にする** トグルを切り替えます。この操作はすぐに保存されます。
+
+トグルがオフのとき、このプラグインは画像の作成も上書きもしません。保存済みのオフセット秒数は表示したまま変更できます。Jellyfin 標準のチャプター画像作成はそのまま動きます。スケジュールタスクは一覧に残りますが、無効中はすぐに終了します。
 
 設定は `plugins/configurations/` 配下に保存され、サーバー再起動後も保持されます。
 
@@ -73,10 +75,7 @@ TrueNAS SCALE の ixVolume を使う場合の例:
 
 ## 既存画像の再生成
 
-オフセットを変えただけでは、既存の画像ファイルは自動では作り直されません。次のいずれかで再生成します。
-
-1. プラグイン設定画面の **既存チャプター画像を再生成**
-2. ダッシュボード → スケジュールされたタスク → **Regenerate Chapter Offset Images**
+オフセットを変えただけでは、既存の画像ファイルは自動では作り直されません。ダッシュボード → スケジュールされたタスク → **Regenerate Chapter Offset Images** を実行します。
 
 再生成は動画を 1 本ずつ処理します。途中の動画が失敗しても、残りの動画の処理は続きます。失敗した画像は既存ファイルを残します。
 
@@ -101,14 +100,14 @@ dotnet build Jellyfin.Plugin.ChapterOffset.sln -c Release
 
 生成物:
 
-- `dist/ChapterImageOffset_1.0.1.0/Jellyfin.Plugin.ChapterOffset.dll`
-- `dist/ChapterImageOffset_1.0.1.0/meta.json`
-- `dist/ChapterImageOffset_1.0.1.0.zip`
+- `dist/ChapterImageOffset_1.0.6.0/Jellyfin.Plugin.ChapterOffset.dll`
+- `dist/ChapterImageOffset_1.0.6.0/meta.json`
+- `dist/ChapterImageOffset_1.0.6.0.zip`
 
 ## アンインストール
 
 1. Jellyfin を停止します。
-2. `plugins/ChapterImageOffset_1.0.1.0/` を削除します。
+2. `plugins/ChapterImageOffset_1.0.6.0/` を削除します。
 3. 必要なら `plugins/configurations/Jellyfin.Plugin.ChapterOffset.xml` を削除します。
 4. Jellyfin を起動します。
 

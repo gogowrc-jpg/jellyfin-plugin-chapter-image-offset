@@ -67,6 +67,11 @@ public sealed class LibraryMonitorHostedService : IHostedService, IDisposable
             return;
         }
 
+        if (Plugin.Instance?.Configuration.EnablePlugin != true)
+        {
+            return;
+        }
+
         _ = ProcessVideoSafeAsync(video);
     }
 

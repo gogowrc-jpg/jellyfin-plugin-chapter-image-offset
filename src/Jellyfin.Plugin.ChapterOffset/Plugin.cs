@@ -75,6 +75,10 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         if (configuration is PluginConfiguration pluginConfiguration)
         {
             pluginConfiguration.OffsetSeconds = ChapterOffsetCalculator.ClampOffset(pluginConfiguration.OffsetSeconds);
+            _logger.LogInformation(
+                "[ChapterOffset] Saving configuration. Enabled={Enabled}, Offset={Offset} seconds",
+                pluginConfiguration.EnablePlugin,
+                pluginConfiguration.OffsetSeconds);
         }
 
         base.UpdateConfiguration(configuration);

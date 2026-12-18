@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offs
 
 ## Manual install
 
-1. Download `ChapterImageOffset_1.0.1.0.zip` from the [latest release](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases).
+1. Download `ChapterImageOffset_1.0.6.0.zip` from the [latest release](https://github.com/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/releases).
 2. Stop Jellyfin.
 3. Extract the archive into the plugins directory so that `Jellyfin.Plugin.ChapterOffset.dll` and `meta.json` are inside a plugin folder.
 4. Start Jellyfin.
@@ -49,9 +49,11 @@ Official Docker images use `/config/plugins`. LinuxServer images use `/config/da
 ## Settings
 
 1. Open **Dashboard → Plugins → Chapter Image Offset**.
-2. Set **画像取得オフセット秒数** (offset seconds) from 0 to 120. The default is 10.
-3. Keep **プラグインを有効にする** enabled.
-4. Save.
+2. Set **オフセット秒数** (offset seconds) from 0 to 120. The field shows the currently saved value, including when the plugin is disabled. On first start that value is 10.
+3. Click **保存**. The page shows **保存しました** after a successful save.
+4. Turn **有効にする** on or off. The toggle is saved immediately.
+
+When the toggle is off, this plugin does not create or overwrite chapter images. The saved offset remains visible and can still be changed. Jellyfin's own chapter image extraction still runs. Scheduled tasks remain listed, but they exit immediately while the plugin is disabled.
 
 Chapter image extraction must also be enabled in the library settings.
 
@@ -61,7 +63,7 @@ Chapter image extraction must also be enabled in the library settings.
 - If the capture time reaches the next chapter, that chapter is skipped and the existing image is kept.
 - The last chapter is clamped so the capture time stays inside the runtime.
 
-Changing the offset does not rewrite existing images by itself. Use **既存チャプター画像を再生成** on the plugin page, or run the scheduled task **Regenerate Chapter Offset Images**.
+Changing the offset does not rewrite existing images by itself. Run the scheduled task **Regenerate Chapter Offset Images**.
 
 New or updated items are handled by:
 

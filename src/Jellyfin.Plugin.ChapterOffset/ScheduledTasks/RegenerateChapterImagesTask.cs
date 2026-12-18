@@ -38,6 +38,13 @@ public sealed class RegenerateChapterImagesTask : IScheduledTask
     /// <inheritdoc />
     public Task ExecuteAsync(IProgress<double> progress, CancellationToken cancellationToken)
     {
+        if (Plugin.Instance?.Configuration.EnablePlugin != true)
+        {
+            _logger.LogInformation("[ChapterOffset] Regeneration skipped because the plugin is disabled.");
+            progress.Report(100);
+            return Task.CompletedTask;
+        }
+
         _logger.LogInformation("[ChapterOffset] Regeneration started.");
         return _offsetService.ProcessLibraryAsync(force: true, progress, cancellationToken);
     }
