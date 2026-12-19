@@ -1,5 +1,7 @@
 # チャプター画像オフセット
 
+![GitHub all releases](https://img.shields.io/github/downloads/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/total)
+
 Jellyfin 12.4 向けプラグインです。チャプターの開始時刻そのものではなく、指定した秒数後のフレームをチャプター画像として保存します。
 
 チャプターの開始位置・名称・動画ファイル・ポスター・背景は変更しません。

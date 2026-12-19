@@ -1,5 +1,7 @@
 # Chapter Image Offset
 
+![GitHub all releases](https://img.shields.io/github/downloads/gogowrc-jpg/jellyfin-plugin-chapter-image-offset/total)
+
 Jellyfin plugin that captures chapter thumbnails a configurable number of seconds after each chapter start.
 
 Chapter start times, chapter names, media files, posters, and backdrops are left unchanged.
